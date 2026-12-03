@@ -1,6 +1,11 @@
 import "./scss/main.scss";
 import "bootstrap";
+
 import { request } from "./api/client.js";
+import { renderHeader } from "./components/header.js";
+renderHeader();
+import { renderFooter } from "./components/footer.js";
+renderFooter();
 
 const listingsContainer = document.querySelector("#listings");
 const statusFilter = document.querySelector("#listing-status");
