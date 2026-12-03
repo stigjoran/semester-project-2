@@ -2,15 +2,23 @@ import "./scss/main.scss";
 import "bootstrap";
 
 import { request } from "./api/client.js";
-import { renderHeader } from "./components/header.js";
-renderHeader();
+import { renderHeader, refreshCreditBalance } from "./components/header.js";
 import { renderFooter } from "./components/footer.js";
+import { getProfile } from "./utils/auth.js";
+
+renderHeader(getProfile());
 renderFooter();
+refreshCreditBalance().catch((error) => {
+  console.error("Could not refresh credits:", error.message);
+});
 
 const listingsContainer = document.querySelector("#listings");
 const statusFilter = document.querySelector("#listing-status");
 const searchInput = document.querySelector("#listing-search");
 const categoryFilter = document.querySelector("#listing-category");
+
+let allListings = [];
+
 function populateCategories() {
   const categories = [...new Set(allListings.flatMap((listing) => listing.tags || []))].sort();
 
@@ -22,8 +30,6 @@ function populateCategories() {
     categoryFilter.append(option);
   });
 }
-
-let allListings = [];
 
 async function loadListings() {
   listingsContainer.textContent = "Loading auctions...";
