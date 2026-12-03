@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NorBid | Register</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100">
+    <header id="header" class="bg-white border-bottom"></header>
+
+    <main class="container py-5 flex-grow-1">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-6 col-lg-4">
+          <h1 class="h2 fw-bold mb-4">Create an account</h1>
+
+          <form id="register-form">
+            <div class="mb-3">
+              <label for="name" class="form-label">Username</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                class="form-control"
+                autocomplete="username"
+                pattern="[a-zA-Z0-9_]+"
+                title="Use only letters, numbers and underscores."
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                class="form-control"
+                autocomplete="email"
+                placeholder="name@stud.noroff.no"
+                pattern=".+@stud\.noroff\.no"
+                title="Use your @stud.noroff.no email address."
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                class="form-control"
+                autocomplete="new-password"
+                minlength="8"
+                title="Password must contain at least 8 characters."
+                required
+              />
+            </div>
+
+            <div id="register-message" role="status" class="mb-3"></div>
+
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+          </form>
+
+          <p class="text-center mt-3">
+            Already have an account?
+            <a href="/login.html">Log in</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer" class="bg-white border-top"></footer>
+
+    <script type="module" src="/src/pages/register.js"></script>
+  </body>
+</html>
