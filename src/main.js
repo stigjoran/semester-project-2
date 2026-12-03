@@ -1,5 +1,6 @@
 import "./scss/main.scss";
 import "bootstrap";
+import { request } from "./api/client.js";
 
 const listingsContainer = document.querySelector("#listings");
 const statusFilter = document.querySelector("#listing-status");
@@ -21,16 +22,10 @@ let allListings = [];
 
 async function loadListings() {
   listingsContainer.textContent = "Loading auctions...";
-  const url =
-    "https://v2.api.noroff.dev/auction/listings?limit=12&_bids=true&sort=created&sortOrder=desc";
 
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error(`Could not load auctions (${response.status})`);
-  }
-
-  const { data } = await response.json();
+  const { data } = await request(
+    "/auction/listings?limit=12&_bids=true&sort=created&sortOrder=desc",
+  );
 
   allListings = data;
   populateCategories();
