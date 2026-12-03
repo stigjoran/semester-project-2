@@ -4,14 +4,59 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>semester-project-2</title>
+    <title>NorBid | Student Auctions</title>
   </head>
+
   <body>
-    <main class="container py-5">
-      <h1>NorBid</h1>
-      <p>Student auctions.</p>
-      <button class="btn btn-primary" type="button">Bootstrap works</button>
+    <header class="bg-white border-bottom">
+      <nav
+        class="container d-flex align-items-center justify-content-between py-3"
+      >
+        <a href="/" class="text-decoration-none text-dark fw-bold fs-4">
+          Nor<span class="text-primary">Bid</span>
+        </a>
+
+        <div class="d-flex gap-2">
+          <a href="/login.html" class="btn btn-outline-dark">Log in</a>
+          <a href="/register.html" class="btn btn-primary">Register</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container py-4">
+      <h1 class="h2 fw-bold mb-3">Latest auctions</h1>
+
+      <div class="row g-3">
+        <div class="col-12 col-md-5 col-lg-4">
+          <label for="listing-search" class="form-label">Search listings</label>
+          <input
+            id="listing-search"
+            class="form-control"
+            type="search"
+            placeholder="Search by title or description"
+          />
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <label for="listing-status" class="form-label">Status</label>
+          <select id="listing-status" class="form-select">
+            <option value="">All auctions</option>
+            <option value="active">Active</option>
+            <option value="ended">Ended</option>
+          </select>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <label for="listing-category" class="form-label">Category</label>
+          <select id="listing-category" class="form-select">
+            <option value="">All categories</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="listings" class="row g-3 mt-2"></div>
     </main>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
