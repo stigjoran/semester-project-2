@@ -6,9 +6,7 @@ const statusFilter = document.querySelector("#listing-status");
 const searchInput = document.querySelector("#listing-search");
 const categoryFilter = document.querySelector("#listing-category");
 function populateCategories() {
-  const categories = [
-    ...new Set(allListings.flatMap((listing) => listing.tags || [])),
-  ].sort();
+  const categories = [...new Set(allListings.flatMap((listing) => listing.tags || []))].sort();
 
   categories.forEach((category) => {
     const option = document.createElement("option");
@@ -70,10 +68,7 @@ function renderListings(listings) {
 
     status.textContent = isActive ? "Active" : "Ended";
 
-    const highestBid = Math.max(
-      0,
-      ...(listing.bids || []).map((bid) => bid.amount)
-    );
+    const highestBid = Math.max(0, ...(listing.bids || []).map((bid) => bid.amount));
 
     const bidText = document.createElement("p");
     bidText.className = "card-text mb-1";
@@ -91,8 +86,7 @@ function renderListings(listings) {
     link.textContent = "View auction";
 
     const imageContainer = document.createElement("div");
-    imageContainer.className =
-      "bg-body-secondary position-relative rounded-top overflow-hidden";
+    imageContainer.className = "bg-body-secondary position-relative rounded-top overflow-hidden";
     imageContainer.style.height = "200px";
 
     if (listing.media?.[0]?.url) {
@@ -136,8 +130,7 @@ function filterListings() {
       (listing.description || "").toLowerCase().includes(searchQuery);
 
     const matchesCategory =
-      selectedCategory === "" ||
-      (listing.tags || []).includes(selectedCategory);
+      selectedCategory === "" || (listing.tags || []).includes(selectedCategory);
 
     return matchesStatus && matchesSearch && matchesCategory;
   });
