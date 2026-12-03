@@ -11,3 +11,7 @@ $input-border-color: #d1d5db;
 $input-height: 48px;
 
 @import "bootstrap/scss/bootstrap";
+:focus-visible {
+  outline: 3px solid $primary;
+  outline-offset: 3px;
+}
