@@ -6,6 +6,7 @@ export default defineConfig({
       input: {
         main: "index.html",
         register: "register.html",
+        login: "login.html",
       },
     },
   },

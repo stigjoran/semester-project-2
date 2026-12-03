@@ -1,3 +1,5 @@
+import { clearSession, getProfile, getAccessToken } from "../utils/auth.js";
+import { request } from "../api/client.js";
 export function renderHeader(profile = null) {
   const header = document.querySelector("#header");
 
@@ -23,6 +25,7 @@ export function renderHeader(profile = null) {
 
         <div class="collapse navbar-collapse" id="mainNavigation">
           <div class="navbar-nav ms-auto gap-2 py-2 py-md-0">
+
             <a href="/" class="nav-link">Auctions</a>
 
             ${
@@ -51,6 +54,15 @@ export function renderHeader(profile = null) {
       </div>
     </nav>
   `;
+
+  const logoutButton = document.querySelector("#logout-button");
+
+  if (logoutButton) {
+    logoutButton.addEventListener("click", () => {
+      clearSession();
+      window.location.href = "/";
+    });
+  }
 }
 
 export function updateCreditBalance(credits) {
@@ -59,4 +71,22 @@ export function updateCreditBalance(credits) {
   if (creditBalance) {
     creditBalance.textContent = credits;
   }
+}
+
+export async function refreshCreditBalance() {
+  const profile = getProfile();
+  const token = getAccessToken();
+
+  if (!profile || !token) {
+    return;
+  }
+
+  const { data } = await request(
+    `/auction/profiles/${encodeURIComponent(profile.name)}`,
+    "GET",
+    null,
+    token,
+  );
+
+  updateCreditBalance(data.credits);
 }
