@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NorBid | Edit profile</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100">
+    <header id="header" class="bg-white border-bottom sticky-top"></header>
+
+    <main class="container py-4 flex-grow-1">
+      <a href="/profile.html" class="btn btn-outline-dark mb-4"> &larr; Back to profile </a>
+
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+          <h1 class="h2 fw-bold mb-4">Edit profile</h1>
+
+          <form id="edit-profile-form">
+            <div class="mb-3">
+              <label for="bio" class="form-label">Bio</label>
+              <textarea
+                id="bio"
+                name="bio"
+                class="form-control"
+                rows="4"
+                maxlength="160"
+              ></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="avatar" class="form-label">Avatar URL</label>
+              <input
+                id="avatar"
+                name="avatar"
+                type="url"
+                class="form-control"
+                placeholder="https://example.com/avatar.jpg"
+              />
+
+              <img
+                id="avatar-preview"
+                class="rounded-circle object-fit-cover mt-3 d-none"
+                width="100"
+                height="100"
+                alt="Avatar preview"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="banner" class="form-label">Banner URL</label>
+              <input
+                id="banner"
+                name="banner"
+                type="url"
+                class="form-control"
+                placeholder="https://example.com/banner.jpg"
+              />
+
+              <img id="banner-preview" class="img-fluid rounded mt-3 d-none" alt="Banner preview" />
+            </div>
+
+            <div id="profile-message" role="status" class="mb-3"></div>
+
+            <button type="submit" class="btn btn-primary w-100" disabled>Save changes</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer" class="bg-white border-top"></footer>
+
+    <script type="module" src="/src/pages/edit-profile.js"></script>
+  </body>
+</html>
