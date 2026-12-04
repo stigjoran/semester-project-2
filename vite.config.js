@@ -9,6 +9,7 @@ export default defineConfig({
         login: "login.html",
         listing: "listing.html",
         profile: "profile.html",
+        editProfile: "edit-profile.html",
       },
     },
   },
