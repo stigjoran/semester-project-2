@@ -8,6 +8,7 @@ import { getProfile } from "./utils/auth.js";
 
 renderHeader(getProfile());
 renderFooter();
+
 refreshCreditBalance().catch((error) => {
   console.error("Could not refresh credits:", error.message);
 });
@@ -17,30 +18,95 @@ const statusFilter = document.querySelector("#listing-status");
 const searchInput = document.querySelector("#listing-search");
 const categoryFilter = document.querySelector("#listing-category");
 
+const prevPageButton = document.querySelector("#prev-page");
+const nextPageButton = document.querySelector("#next-page");
+const pageInfo = document.querySelector("#page-info");
+
+let currentPage = 1;
+let totalPages = 1;
 let allListings = [];
+let searchTimeout;
+let requestId = 0;
 
 function populateCategories() {
-  const categories = [...new Set(allListings.flatMap((listing) => listing.tags || []))].sort();
+  const selectedCategory = categoryFilter.value;
+
+  const categories = [
+    ...new Set([
+      ...Array.from(categoryFilter.options, (option) => option.value),
+      ...allListings.flatMap((listing) => listing.tags || []),
+    ]),
+  ]
+    .filter(Boolean)
+    .sort();
+
+  categoryFilter.replaceChildren(new Option("All categories", ""));
 
   categories.forEach((category) => {
-    const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
-
-    categoryFilter.append(option);
+    categoryFilter.append(new Option(category, category));
   });
+
+  categoryFilter.value = selectedCategory;
 }
 
 async function loadListings() {
+  const id = ++requestId;
+
   listingsContainer.textContent = "Loading auctions...";
+  prevPageButton.disabled = true;
+  nextPageButton.disabled = true;
 
-  const { data } = await request(
-    "/auction/listings?limit=12&_bids=true&sort=created&sortOrder=desc",
-  );
+  const searchQuery = searchInput.value.trim();
 
-  allListings = data;
-  populateCategories();
-  filterListings();
+  const params = new URLSearchParams({
+    limit: "12",
+    page: String(currentPage),
+    _bids: "true",
+    sort: "created",
+    sortOrder: "desc",
+  });
+
+  if (statusFilter.value === "active") {
+    params.set("_active", "true");
+  }
+
+  if (statusFilter.value === "ended") {
+    params.set("_active", "false");
+  }
+
+  if (categoryFilter.value) {
+    params.set("_tag", categoryFilter.value);
+  }
+
+  let endpoint = "/auction/listings";
+
+  if (searchQuery) {
+    endpoint += "/search";
+    params.set("q", searchQuery);
+  }
+
+  try {
+    const { data, meta } = await request(`${endpoint}?${params}`);
+
+    if (id !== requestId) {
+      return;
+    }
+
+    totalPages = Math.max(1, meta.pageCount);
+    allListings = data;
+
+    populateCategories();
+    filterListings();
+    updatePagination();
+  } catch (error) {
+    if (id !== requestId) {
+      return;
+    }
+
+    console.error(error);
+    listingsContainer.textContent = "Could not load auctions.";
+    pageInfo.textContent = "Unavailable";
+  }
 }
 
 function renderListings(listings) {
@@ -121,7 +187,6 @@ function renderListings(listings) {
 function filterListings() {
   const selectedStatus = statusFilter.value;
   const selectedCategory = categoryFilter.value;
-  const searchQuery = searchInput.value.trim().toLowerCase();
 
   const filteredListings = allListings.filter((listing) => {
     const isActive = new Date(listing.endsAt) > new Date();
@@ -131,24 +196,63 @@ function filterListings() {
       (selectedStatus === "active" && isActive) ||
       (selectedStatus === "ended" && !isActive);
 
-    const matchesSearch =
-      listing.title.toLowerCase().includes(searchQuery) ||
-      (listing.description || "").toLowerCase().includes(searchQuery);
-
     const matchesCategory =
       selectedCategory === "" || (listing.tags || []).includes(selectedCategory);
 
-    return matchesStatus && matchesSearch && matchesCategory;
+    return matchesStatus && matchesCategory;
   });
 
   renderListings(filteredListings);
 }
 
-statusFilter.addEventListener("change", filterListings);
-searchInput.addEventListener("input", filterListings);
-categoryFilter.addEventListener("change", filterListings);
+function updatePagination() {
+  pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
 
-loadListings().catch((error) => {
-  console.error(error);
-  listingsContainer.textContent = "Could not load auctions.";
+  prevPageButton.disabled = currentPage <= 1;
+  nextPageButton.disabled = currentPage >= totalPages;
+}
+
+function refreshListings() {
+  clearTimeout(searchTimeout);
+  loadListings();
+}
+
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimeout);
+
+  currentPage = 1;
+  requestId++;
+
+  prevPageButton.disabled = true;
+  nextPageButton.disabled = true;
+
+  searchTimeout = setTimeout(refreshListings, 400);
 });
+
+statusFilter.addEventListener("change", () => {
+  currentPage = 1;
+  refreshListings();
+});
+
+categoryFilter.addEventListener("change", () => {
+  currentPage = 1;
+  refreshListings();
+});
+
+prevPageButton.addEventListener("click", () => {
+  if (currentPage > 1) {
+    currentPage--;
+    refreshListings();
+    window.scrollTo(0, 0);
+  }
+});
+
+nextPageButton.addEventListener("click", () => {
+  if (currentPage < totalPages) {
+    currentPage++;
+    refreshListings();
+    window.scrollTo(0, 0);
+  }
+});
+
+refreshListings();
