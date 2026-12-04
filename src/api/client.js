@@ -45,7 +45,10 @@ export async function request(endpoint, method = "GET", body = null, token = nul
     }
     const message = data?.errors?.[0]?.message || `Request failed (${response.status})`;
 
-    throw new Error(message);
+    const error = new Error(message);
+    error.status = response.status;
+
+    throw error;
   }
 
   return data;
