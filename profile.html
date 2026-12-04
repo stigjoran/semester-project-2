@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NorBid | My profile</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100">
+    <header id="header" class="bg-white border-bottom sticky-top"></header>
+
+    <main class="container py-4 flex-grow-1">
+      <h1 class="h2 fw-bold mb-4">My profile</h1>
+
+      <section id="profile-details" class="mb-4" aria-live="polite">Loading profile...</section>
+
+      <section class="mb-5">
+        <h2 class="h4 fw-bold mb-3">My auctions</h2>
+        <div id="my-listings" class="row g-3" aria-live="polite">Loading auctions...</div>
+      </section>
+
+      <section class="mb-4">
+        <h2 class="h4 fw-bold mb-3">My bids</h2>
+        <div id="my-bids" class="row g-3" aria-live="polite">Loading bids...</div>
+      </section>
+    </main>
+
+    <footer id="footer" class="bg-white border-top"></footer>
+
+    <script type="module" src="/src/pages/profile.js"></script>
+  </body>
+</html>

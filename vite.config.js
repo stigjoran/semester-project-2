@@ -8,6 +8,7 @@ export default defineConfig({
         register: "register.html",
         login: "login.html",
         listing: "listing.html",
+        profile: "profile.html",
       },
     },
   },
