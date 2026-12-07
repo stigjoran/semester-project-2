@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NorBid | Create auction</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100">
+    <header id="header" class="bg-white border-bottom sticky-top"></header>
+
+    <main class="container py-4 flex-grow-1">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+          <h1 class="h2 fw-bold mb-4">Create auction</h1>
+
+          <form id="create-listing-form">
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input id="title" name="title" type="text" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea
+                id="description"
+                name="description"
+                class="form-control"
+                rows="5"
+              ></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="deadline" class="form-label">Auction deadline</label>
+              <input
+                id="deadline"
+                name="deadline"
+                type="datetime-local"
+                class="form-control"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="tags" class="form-label">Tags</label>
+              <input
+                id="tags"
+                name="tags"
+                type="text"
+                class="form-control"
+                placeholder="Electronics, gaming, accessories"
+                aria-describedby="tags-help"
+              />
+              <div id="tags-help" class="form-text">Separate each tag with a comma.</div>
+            </div>
+
+            <fieldset class="mb-4">
+              <legend class="h5">Images</legend>
+
+              <div id="media-fields">
+                <div class="media-group border rounded p-3 mb-3">
+                  <label for="image-url-1" class="form-label">Image URL</label>
+                  <input
+                    id="image-url-1"
+                    type="url"
+                    class="form-control image-url mb-3"
+                    placeholder="https://example.com/image.jpg"
+                  />
+
+                  <label for="image-alt-1" class="form-label"> Alternative text </label>
+                  <input
+                    id="image-alt-1"
+                    type="text"
+                    class="form-control image-alt"
+                    placeholder="Describe the image"
+                  />
+                </div>
+              </div>
+
+              <button id="add-image" type="button" class="btn btn-outline-primary">
+                + Add another image
+              </button>
+            </fieldset>
+
+            <div id="create-message" role="status" class="mb-3"></div>
+
+            <button type="submit" class="btn btn-primary w-100">Create auction</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer" class="bg-white border-top"></footer>
+
+    <script type="module" src="/src/pages/create.js"></script>
+  </body>
+</html>
