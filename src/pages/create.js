@@ -5,6 +5,7 @@ import { request } from "../api/client.js";
 import { renderHeader, refreshCreditBalance } from "../components/header.js";
 import { renderFooter } from "../components/footer.js";
 import { getProfile, getAccessToken, requireAuth } from "../utils/auth.js";
+import { addImageField, getListingFormData } from "../utils/listingForm.js";
 
 const form = document.querySelector("#create-listing-form");
 const message = document.querySelector("#create-message");
@@ -12,51 +13,6 @@ const submitButton = form.querySelector('button[type="submit"]');
 
 const mediaFields = document.querySelector("#media-fields");
 const addImageButton = document.querySelector("#add-image");
-
-let imageCount = 1;
-
-function addImageField() {
-  imageCount++;
-
-  const group = document.createElement("div");
-  group.className = "media-group border rounded p-3 mb-3";
-
-  group.innerHTML = `
-    <label for="image-url-${imageCount}" class="form-label">
-      Image URL
-    </label>
-
-    <input
-      id="image-url-${imageCount}"
-      type="url"
-      class="form-control image-url mb-3"
-      placeholder="https://example.com/image.jpg"
-    />
-
-    <label for="image-alt-${imageCount}" class="form-label">
-      Alternative text
-    </label>
-
-    <input
-      id="image-alt-${imageCount}"
-      type="text"
-      class="form-control image-alt mb-3"
-      placeholder="Describe the image"
-    />
-
-    <button type="button" class="btn btn-outline-danger btn-sm">
-      Remove image
-    </button>
-  `;
-
-  const removeButton = group.querySelector("button");
-
-  removeButton.addEventListener("click", () => {
-    group.remove();
-  });
-
-  mediaFields.append(group);
-}
 
 function showError(text) {
   message.className = "alert alert-danger";
@@ -73,52 +29,19 @@ async function createListing(event) {
   message.className = "mb-3";
   message.textContent = "";
 
-  const formData = new FormData(form);
-
-  const title = formData.get("title").trim();
-  const description = formData.get("description").trim();
-  const deadline = new Date(formData.get("deadline"));
-
-  if (!title) {
-    showError("Please enter a title.");
-    return;
-  }
-
-  if (Number.isNaN(deadline.getTime()) || deadline <= new Date()) {
-    showError("The deadline must be in the future.");
-    return;
-  }
-
-  const tags = formData
-    .get("tags")
-    .split(",")
-    .map((tag) => tag.trim().toLowerCase())
-    .filter(Boolean);
-
-  const media = Array.from(document.querySelectorAll(".media-group"))
-    .map((group) => ({
-      url: group.querySelector(".image-url").value.trim(),
-      alt: group.querySelector(".image-alt").value.trim(),
-    }))
-    .filter((image) => image.url);
-
-  if (media.some((image) => !/^https?:\/\//i.test(image.url))) {
-    showError("Please use valid HTTP or HTTPS image URLs.");
-    return;
-  }
-
-  const listing = {
-    title,
-    description,
-    endsAt: deadline.toISOString(),
-    tags,
-    media,
-  };
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Creating auction...";
-
   try {
+    const listing = getListingFormData(form);
+    const deadline = new Date(form.elements.deadline.value);
+
+    if (Number.isNaN(deadline.getTime()) || deadline <= new Date()) {
+      throw new Error("The deadline must be in the future.");
+    }
+
+    listing.endsAt = deadline.toISOString();
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Creating auction...";
+
     const { data } = await request("/auction/listings", "POST", listing, getAccessToken());
 
     window.location.href = `/listing.html?id=${encodeURIComponent(data.id)}`;
@@ -138,6 +61,9 @@ if (requireAuth()) {
     console.error(error);
   });
 
-  addImageButton.addEventListener("click", addImageField);
+  addImageButton.addEventListener("click", () => {
+    addImageField(mediaFields);
+  });
+
   form.addEventListener("submit", createListing);
 }
