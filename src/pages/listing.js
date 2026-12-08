@@ -163,6 +163,19 @@ function renderListing(listing) {
   }
 
   information.append(bidAmount, bidHistoryTitle, bidHistory);
+  const profile = getProfile();
+
+  const isOwner = profile && profile.name === listing.seller?.name;
+
+  if (isOwner) {
+    const editLink = document.createElement("a");
+
+    editLink.href = `/edit-listing.html?id=${encodeURIComponent(listing.id)}`;
+    editLink.className = "btn btn-outline-primary w-100 mt-3";
+    editLink.textContent = "Edit auction";
+
+    information.append(editLink);
+  }
   if (isActive && !getProfile()) {
     const loginLink = document.createElement("a");
     loginLink.href = "/login.html";

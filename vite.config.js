@@ -11,6 +11,7 @@ export default defineConfig({
         profile: "profile.html",
         editProfile: "edit-profile.html",
         create: "create.html",
+        editListing: "edit-listing.html",
       },
     },
   },
