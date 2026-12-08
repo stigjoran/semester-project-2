@@ -4,7 +4,7 @@ import "bootstrap";
 import { request } from "../api/client.js";
 import { renderHeader, refreshCreditBalance } from "../components/header.js";
 import { renderFooter } from "../components/footer.js";
-import { getProfile } from "../utils/auth.js";
+import { getProfile, getAccessToken } from "../utils/auth.js";
 
 renderHeader(getProfile());
 renderFooter();
@@ -176,6 +176,51 @@ function renderListing(listing) {
 
     information.append(editLink);
   }
+  const deleteButton = document.createElement("button");
+
+  deleteButton.type = "button";
+  deleteButton.className = "btn btn-outline-danger w-100 mt-2";
+  deleteButton.textContent = "Delete auction";
+
+  information.append(deleteButton);
+  const deleteMessage = document.createElement("div");
+  deleteMessage.setAttribute("role", "status");
+  information.append(deleteMessage);
+
+  deleteButton.addEventListener("click", async () => {
+    const currentProfile = getProfile();
+    const token = getAccessToken();
+
+    if (!token || currentProfile?.name !== listing.seller?.name) {
+      deleteMessage.className = "alert alert-danger mt-3";
+      deleteMessage.textContent = "You can only delete your own auctions.";
+      return;
+    }
+
+    if (deleteButton.disabled) return;
+
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this auction? This cannot be undone.",
+    );
+
+    if (!confirmed) return;
+
+    deleteButton.disabled = true;
+    deleteButton.textContent = "Deleting...";
+    deleteMessage.textContent = "";
+
+    try {
+      await request(`/auction/listings/${encodeURIComponent(listing.id)}`, "DELETE", null, token);
+
+      window.location.href = "/";
+    } catch (error) {
+      deleteMessage.className = "alert alert-danger mt-3";
+      deleteMessage.textContent = error.message;
+
+      deleteButton.disabled = false;
+      deleteButton.textContent = "Delete auction";
+    }
+  });
   if (isActive && !getProfile()) {
     const loginLink = document.createElement("a");
     loginLink.href = "/login.html";
