@@ -67,14 +67,14 @@ npm run dev
 
 ## Available scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | Check JavaScript with ESLint |
-| `npm run format` | Format files with Prettier |
-| `npm run format:check` | Check code formatting |
+| Command                | Description                  |
+| ---------------------- | ---------------------------- |
+| `npm run dev`          | Start the development server |
+| `npm run build`        | Create a production build    |
+| `npm run preview`      | Preview the production build |
+| `npm run lint`         | Check JavaScript with ESLint |
+| `npm run format`       | Format files with Prettier   |
+| `npm run format:check` | Check code formatting        |
 
 ## Design and project management
 
@@ -92,12 +92,12 @@ The application's main user flows were manually tested, including authentication
 
 Lighthouse testing was performed on the deployed homepage on December 8, 2026.
 
-| Category | Desktop | Mobile |
-| --- | --- | --- |
-| Performance | 94 | 61 |
-| Accessibility | 100 | 100 |
-| Best Practices | 100 | 100 |
-| SEO | 100 | 100 |
+| Category       | Desktop | Mobile |
+| -------------- | ------- | ------ |
+| Performance    | 94      | 61     |
+| Accessibility  | 100     | 100    |
+| Best Practices | 100     | 100    |
+| SEO            | 100     | 100    |
 
 Mobile performance is affected by large external images provided through auction listings.
 
